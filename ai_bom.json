@@ -1,1 +1,17 @@
-
+{
+  "system_name": "AI Customer Support Assistant",
+  "model": "Large language model (LLM); provider, name, and version unspecified",
+  "data_sources": [
+    "Company FAQ Database",
+    "Product Catalog",
+    "Customer Questions"
+  ],
+  "security_controls": [
+    "Input validation",
+    "Output monitoring",
+    "Access control",
+    "Audit logging"
+  ],
+  "security_controls_status": "Proposed for this scenario",
+  "risk_rating": "Moderate"
+}
