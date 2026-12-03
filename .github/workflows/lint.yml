@@ -1,0 +1,34 @@
+name: Validate audit files
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check README and AI bill of materials
+        run: |
+          set -e
+          test -s README.md
+          python3 - <<'PY'
+          import json
+
+          with open("ai_bom.json", encoding="utf-8") as file:
+              bom = json.load(file)
+
+          for field in ("system_name", "model", "risk_rating"):
+              value = bom.get(field)
+              assert isinstance(value, str) and value.strip(), f"Fill in {field}"
+
+          for field, minimum in (("data_sources", 1), ("security_controls", 2)):
+              items = bom.get(field)
+              assert isinstance(items, list) and len(items) >= minimum, f"Add entries to {field}"
+              assert all(isinstance(item, str) and item.strip() for item in items), f"Fill in each entry in {field}"
+
+          print("README and AI bill of materials passed validation.")
+          PY
